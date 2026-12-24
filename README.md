@@ -8,6 +8,7 @@ A video editor packages a video. A translator opens it, types the words into sub
 
 - `site/index.html` is the whole app in one file. There is no build step and no server.
 - `site/feedback.html` is the feedback form, on its own page so the app itself never needs to send anything.
+- `site/preview.png` is the picture shown when the link is shared.
 - `site/sw.js` lets the page open offline after the first visit.
 - `site/_headers` sets the security headers on Cloudflare Pages.
 - `docs/` holds the process map, and a one-page guide for translators in English and Tetun.
