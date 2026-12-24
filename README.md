@@ -7,6 +7,8 @@ A video editor packages a video. A translator opens it, types the words into sub
 ## What's here
 
 - `site/index.html` is the whole app in one file. There is no build step and no server.
+- `site/whisper.js` captions the English parts of a video while it's being packaged, and only if the editor ticks that option. It downloads a speech model (77 MB, from Hugging Face) and its engine (from jsDelivr), then works on the computer. It runs in a worker with its own rules in `site/_headers`, so the app's page still can't connect to anything.
+- `worker/whisper.src.mjs` is the readable source of that file.
 - `site/feedback.html` is the feedback form, on its own page so the app itself never needs to send anything.
 - `site/preview.png` is the picture shown when the link is shared.
 - `site/sw.js` lets the page open offline after the first visit.
@@ -15,7 +17,16 @@ A video editor packages a video. A translator opens it, types the words into sub
 
 ## Running it
 
-Open `site/index.html` in Chrome or Edge.
+Open `site/index.html` in Chrome or Edge. Captioning English needs the page to be on a web server.
+
+To rebuild `whisper.js`, install `@huggingface/transformers@4.3.2` and `esbuild`, then run:
+
+```
+npx esbuild worker/whisper.src.mjs --bundle --minify --format=esm --platform=browser \
+  --alias:onnxruntime-web/webgpu=./node_modules/onnxruntime-web/dist/ort.wasm.bundle.min.mjs \
+  --alias:onnxruntime-web=./node_modules/onnxruntime-web/dist/ort.wasm.bundle.min.mjs \
+  --outfile=site/whisper.js
+```
 
 ## Publishing
 
@@ -25,5 +36,6 @@ Zip the contents of `site/` and upload the zip as a new deployment of the Cloudf
 
 - [Mediabunny](https://github.com/Vanilagy/mediabunny), for reading MKV files and making smaller copies of videos (MPL-2.0)
 - [RNNoise](https://github.com/xiph/rnnoise) (BSD), using the WebAssembly build from [@jitsi/rnnoise-wasm](https://github.com/jitsi/rnnoise-wasm) (Apache-2.0), for finding speech
+- [Whisper base](https://huggingface.co/onnx-community/whisper-base) by OpenAI (Apache-2.0), [transformers.js](https://github.com/huggingface/transformers.js) (Apache-2.0) and [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT), for captioning English
 
 Made by [Daniel Christiansz](https://www.danielchristiansz.com). Copyright Daniel Christiansz, apart from the parts listed above.
