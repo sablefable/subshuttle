@@ -4533,7 +4533,7 @@ function zip(files) {
 const stamp = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}${pad(d.getMinutes())}`; };
 const backupText = () => { const o = { ...J }; delete o.pk; delete o.vc; return JSON.stringify(o); };
 /* The address changed. Browsers keep saved work separately for each address, so it has to be carried over, straight from one page to the other */
-const OLD = 'https://translate.danielchristiansz.com', NEW = 'https://subshuttle.app', SEND = false; // true once the new address is ready
+const OLD = 'https://translate.danielchristiansz.com', NEW = 'https://subshuttle.app', SEND = true;
 async function moving() {
   const host = NEW.replace(/^https?:\/\//, '');
   if (location.origin === OLD && SEND) {
