@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <!-- The browser enforces this: the page can't load from, or send to, anywhere else -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; worker-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="description" content="Translate and time video subtitles right in your browser. Your videos never leave your computer.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; worker-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Translate or caption a video in your browser. SubShuttle finds the speech and times the subtitles, your translator adds the words, and you get an SRT. Videos are never uploaded.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SubShuttle">
 <meta property="og:url" content="https://subshuttle.app/">
@@ -15,10 +15,19 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A laptop showing a video with timed subtitles and a waveform">
+<meta property="og:image" content="https://subshuttle.app/preview-square.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:image" content="https://subshuttle.app/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SubShuttle</title>
+<title>SubShuttle: translate and time video subtitles in your browser</title>
+<link rel="canonical" href="https://subshuttle.app/">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SubShuttle","url":"https://subshuttle.app/","image":"https://subshuttle.app/preview.png","description":"Translate and time video subtitles in your browser. Video editors package a video, a translator types into subtitles that are already timed, and an SRT comes back. Videos are never uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","browserRequirements":"Chrome or Edge on a computer","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"},"author":{"@type":"Person","name":"Daniel Christiansz","url":"https://www.danielchristiansz.com"}}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' role='img' aria-label='SubShuttle'%3E%3Crect width='64' height='64' rx='14' fill='%230f1012'/%3E%3Cg stroke-linejoin='round' stroke-width='2' transform='translate(5.600 5.600) scale(1.65)'%3E%3Cpath fill='%237aa2ff' stroke='%237aa2ff' d='M10 6.500h14l5 4-5 4H10z'/%3E%3Cpath fill='%234ade80' stroke='%234ade80' d='M22 17.500H8l-5 4 5 4h14z'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{--vid:32vw;--big:60vw;--txt:14px;--cap:1;--wh:96px;--bg:#0f1012;--panel:#17181b;--line:#23252a;--edge:#3a3d44;--text:#e7e7ea;--dim:#9a9ca5;--blue:#7aa2ff;--amber:#fbbf24;--red:#f87171;--green:#4ade80;--violet:#c9a2f2;color-scheme:dark}
@@ -5280,7 +5289,7 @@ function phoneNote() { // once a visit, over the first page they see
   const logo = document.createElement('div'); logo.className = 'hiLogo'; logo.innerHTML = '<svg viewBox="0 0 139.5 32" role="img" aria-label="SubShuttle"><use href="#logoAll"/></svg><span class="beta" translate="no">Beta</span>';
   dialog('Designed for desktop', [el('p', {}, 'This needs a laptop or desktop computer, with a keyboard and a bigger screen. You can look around here, but it won\'t work well on a phone.'), el('div', { className: 'hiBtns' }, el('button', { className: 'main', onclick: () => showHow() }, 'See how it works'), link ? el('button', { className: 'out', onclick: async () => { try { await navigator.clipboard.writeText(link); said.textContent = 'Copied'; } catch { said.textContent = link; } } }, icon('M9 9h11v11H9zM5 15H4V4h11v1', 20), said) : null, el('button', { onclick: () => $('dlg').close() }, 'I still want to look around'))]); $('dlg').className = 'full hi'; $('dlg').querySelector('h2').before(logo, pic); roll(() => pic.firstChild);
 }
-const page = (id) => { if (PHONE && !phoneTold) { phoneTold = true; setTimeout(phoneNote, 0); } for (const p of ['land', 'hub', 'start', 'prep', 'review', 'edit']) $(p).hidden = p !== id; sizes(false); tour(null); $('toast').hidden = true; if (id === 'hub') { const R = [...lib.values()].filter((j) => j.review && !j.binned), o = R.filter((j) => j.out), n = R.length - o.length, due = o.map((j) => j.due).filter(Boolean).sort()[0]; $('revNow').textContent = [n ? `${n} in progress.` : '', o.length ? `${o.length} with your translator${due ? `, next due ${nice(due + 'T00:00')}` : ''}.` : '', n ? 'Open these, or add what your translator sent back.' : 'Open what your translator sent back.'].filter(Boolean).join(' '); } if (id === 'land' || id === 'hub') document.title = 'SubShuttle'; if (id === 'start') { document.title = 'SubShuttle'; home(); } };
+const page = (id) => { if (PHONE && !phoneTold) { phoneTold = true; setTimeout(phoneNote, 0); } for (const p of ['land', 'hub', 'start', 'prep', 'review', 'edit']) $(p).hidden = p !== id; sizes(false); tour(null); $('toast').hidden = true; if (id === 'hub') { const R = [...lib.values()].filter((j) => j.review && !j.binned), o = R.filter((j) => j.out), n = R.length - o.length, due = o.map((j) => j.due).filter(Boolean).sort()[0]; $('revNow').textContent = [n ? `${n} in progress.` : '', o.length ? `${o.length} with your translator${due ? `, next due ${nice(due + 'T00:00')}` : ''}.` : '', n ? 'Open these, or add what your translator sent back.' : 'Open what your translator sent back.'].filter(Boolean).join(' '); } if (id === 'land') document.title = 'SubShuttle: translate and time video subtitles in your browser'; if (id === 'hub') document.title = 'SubShuttle'; if (id === 'start') { document.title = 'SubShuttle'; home(); } };
 async function goHome() { mindOff(); if (J?.id === 'try-demo') return endDemo(); if (J?.id.startsWith('try-') && P?.items.length) { v.pause(); if (S.watch) watch(false); J = null; return page('prep'); } // back from a preview, with everything still filled in
   if (S.watch) watch(false); v.pause(); await flush(); if (J?.review) { page('review'); drawReview(); } else page('start'); }
 
