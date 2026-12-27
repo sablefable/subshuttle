@@ -1,6 +1,6 @@
 # SubShuttle
 
-Translate and time video subtitles in the browser. Live at [subshuttle.app](https://subshuttle.app). It's in beta, and [feedback](https://subshuttle.app/feedback) is welcome.
+Interview subtitles for documentary editors, in the browser. Live at [subshuttle.app](https://subshuttle.app). It's in beta, and [feedback](https://subshuttle.app/feedback) is welcome.
 
 A video editor packages a video. A translator opens it, types the words into subtitles that are already timed, and sends back a small zip. Videos and subtitles are never uploaded.
 
@@ -10,6 +10,7 @@ A video editor packages a video. A translator opens it, types the words into sub
 - `site/whisper.js` captions the English parts of a video while it's being packaged, and only if the editor ticks that option. It downloads a speech model (77 MB, from Hugging Face) and its engine (from jsDelivr), then works on the computer. It runs in a worker with its own rules in `site/_headers`, so the app's page still can't connect to anything.
 - `worker/whisper.src.mjs` is the readable source of that file.
 - `site/feedback.html` is the feedback form, on its own page so the app itself never needs to send anything.
+- `site/documentary.html` explains how it fits into a documentary edit, with `site/editor.webp` as its picture.
 - `site/preview.png` is the picture shown when the link is shared.
 - `site/sw.js` lets the page open offline after the first visit.
 - `site/_headers` sets the security headers on Cloudflare Pages.
