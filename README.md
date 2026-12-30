@@ -7,13 +7,14 @@ A video editor packages a video. A translator opens it, types the words into sub
 ## What's here
 
 - `site/index.html` is the whole app in one file. There is no build step and no server.
-- `site/whisper.js` captions the English parts of a video while it's being packaged, and only if the editor ticks that option. It downloads a speech model (77 MB, from Hugging Face) and its engine (from jsDelivr), then works on the computer. It runs in a worker with its own rules in `site/_headers`, so the app's page still can't connect to anything.
+- `site/whisper.js` captions the English parts of a video while it's being packaged, and only if the editor ticks that option. It downloads a speech model (77 MB, from Hugging Face) and its engine (from jsDelivr), then works on the computer. It runs in a worker with its own rules in `site/_headers`. The app's page itself can only contact its own website, to count exports.
 - `worker/whisper.src.mjs` is the readable source of that file.
 - `site/feedback.html` is the feedback form, on its own page so the app itself never needs to send anything.
 - `site/documentary.html` explains how it fits into a documentary edit, with `site/editor.webp` as its picture.
 - `site/preview.png` is the picture shown when the link is shared.
 - `site/sw.js` lets the page open offline after the first visit.
 - `site/_headers` sets the security headers on Cloudflare Pages.
+- `site/count/` holds tiny files that the app asks for when someone exports subtitles (`captions-srt`, `captions-vtt`, `captions-txt`, `editor-srt`) or a translator sends a zip back (`translator-zip`). Each request shows up in Cloudflare's analytics as a count. Nothing else is sent.
 - `docs/` holds the process map, and a one-page guide for translators in English and Tetun.
 
 ## Running it
